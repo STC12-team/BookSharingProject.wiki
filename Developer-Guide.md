@@ -1,3 +1,5 @@
+# The seven rules of a great git commit message
+
 Source: http://chris.beams.io/posts/git-commit/#seven-rules
 
 1. Separate subject from body with a blank line
