@@ -1,7 +1,8 @@
 # Запуск сервера postgres локально в docker контейнере
 0. Скачать и установить версию Docker для своей ОС
-1. Выполнить `docker run --name postgres -e POSTGRES_PASSWORD=secret -d -p 5432:5432 postgres`, при первом запуске, если образ никогда не скачивался, это может занять некоторое время - docker его скачает и запустит.
-2. Подключится к контейнеру `docker exec -it postgres psql -c 'create database book_sharing_project;' -U postgres book_sharing_project`, будет предложенно ввести пароль, используйте указанный в `POSTGRES_PASSWORD` на предыдущем шаге. Если база уже созданна, флаг `-c` и его парраметры не нужны. (`docker exec -it postgres psql -U postgres book_sharing_project`)
+1. Выполнить `docker run --name postgres -e POSTGRES_PASSWORD=secret -d -p 5432:5432 postgres`, при первом запуске, если образ никогда еще не скачивался, это может занять некоторое время - docker его скачает и запустит.
+2. Если БД еще не создана, то необходимо ее создать командой `docker exec -it postgres psql -U postgres -c "create database book_sharing_project;"`
+3. Подключится к контейнеру `docker exec -it postgres psql -U postgres book_sharing_project`. Если будет предложено ввести пароль, то используйте указанный в `POSTGRES_PASSWORD` на первом шаге.
 
 Команда `docker ps` покажет список запущенных контейнеров и информацию о них.
 
