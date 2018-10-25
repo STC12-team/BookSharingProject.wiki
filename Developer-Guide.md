@@ -1,3 +1,11 @@
+# Как развернуть проект у себя
+0. У вас должно быть установлено в системе: jre, postgresql, git.
+1. Склонируйте проект: `git clone https://github.com/STC12-team/BookSharingProject.git`
+1. Создайте базу данных: `psql -c 'create database book_sharing_project;' -U postgres`
+1. Создайте и заполните файл gradle.properties, взяв за основу gradle.properties.example в корневой папке проекта
+1. Запустите `./gradlew assemble; ./gradlew clean build; ./gradlew update` из корневой папки проекта
+
+
 # The seven rules of a great git commit message
 
 Source: http://chris.beams.io/posts/git-commit/#seven-rules
