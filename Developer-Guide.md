@@ -1,3 +1,10 @@
+# Запуск сервера postgres локально в docker контейнере
+0. Скачать и установить версию Docker для своей ОС
+1. Выполнить `docker run --name postgres -e POSTGRES_PASSWORD=secret -d -p 5432:5432 postgres`, при первом запуске, если образ никогда не скачивался, docker его скачает и запустит.
+2. Подключится к контейнеру `docker exec -it postgres psql -U postgres book_sharing_project`, будет предложенно ввести пароль, используйте указанный в `POSTGRES_PASSWORD` на предыдущем шаге
+
+Команда `docker ps` покажет список запущенных контейнеров и информацию о них.
+
 # Как развернуть проект у себя
 0. У вас должно быть установлено в системе: jre, postgresql, git.
 1. Склонируйте проект: `git clone https://github.com/STC12-team/BookSharingProject.git`
