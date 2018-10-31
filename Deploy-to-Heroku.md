@@ -12,9 +12,17 @@
 
 ### Теперь немного магии в проекте
 Создаем Procfile файл и кладем его в корень проекта
-Содержимое `web: java -jar build/server/webapp-runner-*.jar --port $PORT build/libs/*.war`
+Содержимое 
+***
+
+`web: java -jar build/server/webapp-runner-*.jar --port $PORT build/libs/*.war`
+
+***
 
 В travis.yml добавляем следующие строчки
+
+***
+
 `deploy:
   provider: heroku
   app: YOUR_APP_NAME
@@ -24,6 +32,8 @@
   api_key:
       secure: $HEROKU_API_KEY
 `
+
+***
 
 В файле build.gradle добавляем следующие строчки
 * `apply from: 'https://raw.github.com/gretty-gradle-plugin/gretty/master/pluginScripts/gretty.plugin'` 
