@@ -29,19 +29,20 @@
 * `apply from: 'https://raw.github.com/gretty-gradle-plugin/gretty/master/pluginScripts/gretty.plugin'` 
 * в depency добавляем `compile 'com.github.jsimone:webapp-runner:8.5.11.3'`
 * и добавляем stage 
-`task stage() {
-    dependsOn clean, war
-}
-war.mustRunAfter clean
 
-task copyToLib(type: Copy) {
-    into "$buildDir/server"
-    from(configurations.compile) {
+task stage() {
+     dependsOn clean, war
+ }
+ war.mustRunAfter clean
+
+ task copyToLib(type: Copy) {
+     into "$buildDir/server"
+     from(configurations.compile) {
         include "webapp-runner*"
-    }
-}
+     }
+ }
 
-stage.dependsOn(copyToLib)`
+ stage.dependsOn(copyToLib)
 
 Идем в Travis, и добавляем HEROKU_API_KEY в Variables, главное не нажимать кнопку отображать в консоли, тогда тревис сам зашифрует все как надо 
 
